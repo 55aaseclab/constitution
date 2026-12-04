@@ -1,6 +1,6 @@
 # 55AA SecLab Constitution
 
-当前版本 `0.1.0`。[VERSION](VERSION)
+当前版本 `0.1.1`。[VERSION](VERSION)
 
 本仓维护 55AA SecLab 的基础规则，供各项目、部门负责人和 Agent 在分工、决策、
 交付和验收时使用。
@@ -13,12 +13,42 @@
 
 ## 在项目中使用
 
-项目可以把本仓作为 Git 子模块并固定到具体提交，在项目的 `AGENTS.md` 中说明
-采用的规则和本项目的具体分工。检出项目后，在项目根目录初始化子模块。
+在项目根目录把本仓添加到 `third_party/constitution`，并在项目提交中固定子模块
+版本。
+
+```sh
+git submodule add -b main git@github.com:55aaseclab/constitution.git \
+  third_party/constitution
+```
+
+已接入的项目在新检出后初始化子模块。
 
 ```sh
 git submodule update --init --recursive
 ```
+
+在项目根目录复制对应模板。两个模板都引用本仓的 README、通用原则、组织章程
+和协作协议。已有同名文件的项目可以把模板的「组织规则」一节合入现有文件。
+
+### Codex 与 OpenCode
+
+创建 `AGENTS.md`。模板要求 Agent 在开工前读取链接的四份文件。
+[AGENTS.md 模板](templates/AGENTS.md.example)
+
+```sh
+cp -n third_party/constitution/templates/AGENTS.md.example AGENTS.md
+```
+
+### Claude Code
+
+创建 `CLAUDE.md`。模板使用 `@路径` 导入四份文件。
+[CLAUDE.md 模板](templates/CLAUDE.md.example)
+
+```sh
+cp -n third_party/constitution/templates/CLAUDE.md.example CLAUDE.md
+```
+
+### 更新章程
 
 共用规则的修订提交到本仓。项目在选定新版本后更新子模块指针，并核对该版本与
 本地约定的组合。
