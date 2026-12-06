@@ -117,9 +117,10 @@
 
 5. 主 Agent 创建或发现任务专用的临时项目登记时，在对应主机用
    `paseo project ls --json` 查找登记，核对主机、项目 ID、登记的根目录及其
-   对应的来源仓库。完成交付、归档任务工作区并清理已合并的任务分支后，在同一
-   主机用 `paseo workspace ls --background --json` 核对工作区归属，确认没有
-   其他任务的活动工作区属于该登记，再用 `paseo project delete <project-id>`
+   对应的来源仓库。完成交付、归档任务工作区并清理已合并的任务分支后，用
+   Paseo MCP 的 `list_workspaces` 查询同一主机的工作区，传入该主机的
+   `serverId` 和 `includeBackground: true`。按返回的 `projectId` 确认该登记
+   下已无任何活动工作区后，才在同一主机用 `paseo project delete <project-id>`
    移除该登记，保留底层目录和 Git 仓库。
    在同一主机再次运行 `paseo project ls --json`，确认该项目 ID 已移除，并
    核对底层目录和 Git 仓库仍可访问。普通项目登记应保留。
