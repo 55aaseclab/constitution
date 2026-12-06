@@ -73,8 +73,8 @@
      --isolation worktree --mode branch-off --new-branch task-42 --base origin/main
    ```
 
-2. 已为交付创建工作分支或 worktree 时，主 Agent 在对应的 Paseo 任务工作区
-   启动一组执行和复核 Agent，明确各自职责、交付范围、验收项和交接方式。
+2. 创建或核对任务分支及其 worktree 后，主 Agent 在该 worktree 对应的 Paseo
+   任务工作区启动一组执行和复核 Agent，明确各自职责、交付范围、验收项和交接方式。
    使用 Paseo MCP 的 `create_agent` 时，为组内各 Agent 传入同一个
    `workspaceId`、委托内容及 `notifyOnFinish: true`。委托内容附上原
    Issue 和适用的 BitOS 卡号。受托 Agent 首次执行前也须通过开工检查。
