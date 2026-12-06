@@ -1,0 +1,26 @@
+# $project_name
+
+$summary
+
+$description
+
+## 子模块
+
+| 子模块路径 | 用途 | 发行分支 |
+| --- | --- | --- |
+$submodule_rows
+
+## 快速开始
+
+克隆项目总仓后，在仓库根目录运行以下命令检出固定的子模块版本。
+
+```sh
+git submodule update --init --recursive
+```
+
+$usage
+
+## 贡献
+
+按组织协作协议登记和交付工作。本仓交付记号为 `$issue_prefix`。
+[协作协议](third_party/constitution/PROTOCOL.md) · [项目参数](AGENTS.md)

@@ -1,4 +1,4 @@
-# 项目说明
+# $project_name 项目说明
 
 ## 组织规则
 
@@ -9,6 +9,14 @@
 - [组织章程](third_party/constitution/BYLAWS.md)
 - [协作协议](third_party/constitution/PROTOCOL.md)
 
-## 项目约定
+## 项目参数
 
-<!-- 在此补充本项目的分工、验证命令和发行约定。 -->
+| 参数 | 值 |
+| --- | --- |
+| GitHub 仓库 | $repository_link |
+| 交付记号 | `$issue_prefix` |
+| 总 PRD | [PRD.md](PRD.md) |
+| PRD 技能 | $prd_skill |
+| BitOS MCP | $bitos_mcp |
+| BitOS 团队 | $bitos_team |
+| BitOS 项目 | $bitos_project |

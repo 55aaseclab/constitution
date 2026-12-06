@@ -1,0 +1,15 @@
+{
+  "project_name": "sample-project",
+  "repository": "example-org/sample-project",
+  "issue_prefix": "SAMPLE",
+  "summary": "用一句话介绍项目。",
+  "description": "用一段话说明服务对象、范围和交付结果。",
+  "prd_skill": "pm-prd-writer",
+  "bitos": null,
+  "submodules": {
+    "third_party/constitution": "组织章程与协作协议"
+  },
+  "usage": [
+    "填写项目的启动方式和入口。"
+  ]
+}

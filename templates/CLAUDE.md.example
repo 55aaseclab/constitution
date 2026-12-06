@@ -1,4 +1,4 @@
-# 项目说明
+# $project_name 项目说明
 
 ## 组织规则
 
@@ -9,6 +9,6 @@
 - @third_party/constitution/BYLAWS.md
 - @third_party/constitution/PROTOCOL.md
 
-## 项目约定
+## 项目参数
 
-<!-- 在此补充本项目的分工、验证命令和发行约定。 -->
+@AGENTS.md
