@@ -29,7 +29,7 @@
 - 多人协作的实施变更在工作分支上进行。在原 Issue 或待办记录目标仓库、合并
   目标分支、建分支所用的基线引用及工作分支。沿用已有任务 worktree 时，核对
   来源仓库、基线、分支和未提交内容。委托 Agent 时，在该 worktree 启动并交代
-  范围与验收项。主仓 Agent 交办后继续其他事项，通过完成通知回收结果。
+  范围与验收项。使用 Paseo 时，按[在 Paseo 中协作](#在-paseo-中协作)安排分工。
 
 ### 3. 执行并验证
 
@@ -73,11 +73,14 @@
      --isolation worktree --mode branch-off --new-branch task-42 --base origin/main
    ```
 
-2. 在该工作区启动受托 Agent。使用 Paseo MCP 的 `create_agent`，传入创建
-   时返回或已有的 `workspaceId`、委托内容及 `notifyOnFinish: true`。委托
-   内容附上 Issue、适用的 BitOS 卡号、执行范围和验收项。受托 Agent 首次
-   执行前也须通过开工检查。主仓 Agent 收到通知后，在原 Issue 或待办接续
-   评审、验收或收尾。
+2. 创建或核对任务分支及其 worktree 后，主 Agent 在该 worktree 对应的 Paseo
+   任务工作区启动一组执行和复核 Agent，明确各自职责、交付范围、验收项和交接方式。
+   使用 Paseo MCP 的 `create_agent` 时，为组内各 Agent 传入同一个
+   `workspaceId`、委托内容及 `notifyOnFinish: true`。委托内容附上原
+   Issue 和适用的 BitOS 卡号。受托 Agent 首次执行前也须通过开工检查。
+   只读咨询和仅涉及 PRD 文档的修订按「提出需求」中的例外处理。
+   主 Agent 负责委派、协调和监督，交办后可在主会话继续其他任务。收到完成
+   通知后，主 Agent 按约定组织评审、验收与收尾，并在原 Issue 或待办接续记录。
 3. 完成第 5 步的核对后，用 Paseo 逐一归档本次任务创建的工作区，包括未绑定
    worktree 的工作区。归档本地工作区时保留底层目录和文件。对于 Paseo 管理
    的 worktree，归档最后一个使用该检出的工作区后，Paseo 会清理该检出。
