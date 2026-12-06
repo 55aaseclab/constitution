@@ -1,6 +1,6 @@
 # 55AA SecLab Constitution
 
-当前版本 `2.3.0`。[VERSION](VERSION)
+当前版本 `2.4.0`。[VERSION](VERSION)
 
 章程仓维护 55AA SecLab 的基础规则，供各项目、部门负责人和 Agent 在分工、决策、
 交付和验收时使用。
