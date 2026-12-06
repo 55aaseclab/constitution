@@ -1,6 +1,6 @@
 # 55AA SecLab Constitution
 
-当前版本 `2.1.0`。[VERSION](VERSION)
+当前版本 `2.3.0`。[VERSION](VERSION)
 
 章程仓维护 55AA SecLab 的基础规则，供各项目、部门负责人和 Agent 在分工、决策、
 交付和验收时使用。
@@ -10,7 +10,7 @@
 - `README.md` 说明章程的用途和接入方式。
 - 工作与验证按通用原则执行。[通用原则](GENERAL_PRINCIPLES.md)
 - 开工前按组织章程确认所承担的角色与职责。[组织章程](BYLAWS.md)
-- 协作协议规定项目总仓目录，以及 PRD、GitHub、BitOS 和跨仓交付流程。
+- 协作协议规定任务从提出到结案的步骤，以及项目仓库结构和交付流程。
   [协作协议](PROTOCOL.md)
 - `VERSION` 记录当前版本，`templates/` 存放项目规则入口模板。
 
