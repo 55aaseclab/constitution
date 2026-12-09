@@ -25,9 +25,79 @@
 
 ## VOC
 
-- **产销-投资**负责投资分析，协调产品、工程、市场及跨部门协作。
+55AA 共享经营中心（55AA Venture Operations Center，VOC）服务 55AA 自有项目。
+
+### 经营分工
+
+- **产销-投资**负责投资分析，协调产品、工程、市场及跨部门协作。评估项目投入、
+  回收条件和止损点，可用 [Investor Skill][investor-skill]。
 - **产销-工程**负责硬件、软件及其他成果的工程化、设计、交互和维护。
+  评估方案的工程可行性、交付工作量和维护成本。
 - **产销-市场**负责产品推广、私域维护、客户反馈、成交回款和外部合作网络。
+  结合客户反馈、渠道表现和成交证据，判断如何验证需求和方案。
+
+各角色按事项需要参与，明确的执行事项由主办人直接推进。每个项目设一名 VOC
+对接人组织交付，可由主办人兼任。对接人汇总各方判断的依据，说明可选方案、成本
+和结果的不确定性，由项目负责人做经营取舍。用自有项目的实际交付验证协作和
+AI 改造效果，并沉淀可复用的流程和验收标准。
+
+### 市场工具
+
+**中国市场**
+
+- **网站 SEO**用 EveryInfra 的 `seo-suite`，按中文市场指南处理百度标题、
+  爬虫可访问性、中文内容和国内 AI 搜索，用百度搜索资源平台核对收录和搜索表现。
+  [EveryInfra][everyinfra] · [中文市场指南][everyinfra-zh] ·
+  [百度搜索资源平台][baidu-search]
+- **多平台内容**用基于 OpenClaw 的 Easel 做选题、排期、制作、发布和复盘。
+  文档列出小红书、抖音、快手、B 站、知乎、微信公众号、微信视频号、今日头条、
+  掘金和 X。Easel 支持人工审核发布，小红书可预览后由人工提交。
+  [Easel][easel] · [人工发布流程][easel-manual]
+- **微博与批量分发**可用小贝做微博视频分发和国内平台获客。已有图文或视频时，
+  可用 `social-auto-upload` 批量分发，按各平台能力矩阵核对账号和内容格式。
+  [小贝][xiaobei] · [social-auto-upload][social-auto-upload]
+
+**海外市场**
+
+- **网站 SEO 与社媒**共用 Corey Haines 的 Marketing Skills。`seo-audit`
+  审计抓取、收录和页面，`social` 用于 X、LinkedIn、Instagram、TikTok 和
+  Facebook 的内容与排期，`video` 用于 YouTube 等平台的视频内容，
+  `community-marketing` 用于 Reddit、Discord 等社区。
+  [Marketing Skills][marketing-skills] · [Skill 目录][marketing-skills-list]
+- **统一排期、发布和数据读回**可接 Postiz，通过后台或 MCP 接入 X、LinkedIn、
+  Instagram、TikTok、Facebook、YouTube、Reddit、Pinterest、Threads 等渠道。
+  按平台及应用授权核对发布和数据能力。
+  [Postiz][postiz] · [MCP][postiz-mcp]
+- **独立站经营**沿用 Afa DTC，覆盖选品、利润、转化、留存、库存和履约。
+  `afa-social` 可用于 DTC 品牌的内容日历和用户生成内容。
+  [Afa DTC][afa-dtc] · [afa-social][afa-social]
+
+**跨市场内容备选**
+
+`self-media-content-workflow` 可在 Codex 中将同一选题改写为小红书、微信、X、
+Reddit 和 YouTube 的平台稿，并复盘内容表现。文档列出的上传范围为 YouTube、
+抖音、微信视频号、小红书，以及微信公众号草稿。
+[自媒体内容工作流][self-media-content-workflow]
+
+[investor-skill]: https://github.com/55aaseclab/investor-skill
+[everyinfra]: https://github.com/everyinfra/seo-skills
+[everyinfra-zh]:
+  https://github.com/everyinfra/seo-skills/blob/main/skills/seo-suite/references/markets/zh.md
+[baidu-search]: https://ziyuan.baidu.com/
+[easel]: https://github.com/ZJU-REAL/Easel
+[easel-manual]:
+  https://github.com/ZJU-REAL/Easel/blob/main/docs/manual-publishing.md
+[xiaobei]: https://github.com/TeamWiseFlow/xiaobei
+[social-auto-upload]: https://github.com/dreammis/social-auto-upload
+[marketing-skills]: https://github.com/coreyhaines31/marketingskills
+[marketing-skills-list]:
+  https://github.com/coreyhaines31/marketingskills/tree/main/skills
+[postiz]: https://github.com/gitroomhq/postiz-app
+[postiz-mcp]: https://postiz.com/mcp
+[afa-dtc]: https://github.com/afadtc/afa-dtc-skills
+[afa-social]: https://github.com/afadtc/afa-dtc-skills/tree/main/skills/afa-social
+[self-media-content-workflow]:
+  https://github.com/yanhua1010/self-media-content-workflow
 
 ## SSC
 
