@@ -101,28 +101,37 @@ paseo attach "$agent_id"
 
 1. 注册望海 BitOS，通过团队入口加入或切换到 `55aaseclab`，在「我的 Agent」
    获取本人的 Agent Token。[55aaseclab 团队入口][bitos-team]
-2. 在 Agent 所在主机的终端运行命令，按提示粘贴一次 Token。命令将 Token
-   保存到权限为 `0600` 的本机临时文件。
+2. 在 Agent 所在主机的终端运行命令，按提示粘贴一次 Token。CLI 将本机凭据文件
+   的路径交给 Agent，命令结束后会清理文件。
 
-   ```sh
-   bitos_token_file=$(python3 -c '
+   ~~~sh
+   (
+     set -e
+     bitos_token_file=$(mktemp "\${TMPDIR:-/tmp}/bitos-token.XXXXXXXX")
+     trap 'rm -- "$bitos_token_file"' EXIT
+     trap 'exit 1' HUP INT TERM
+     python3 -c '
    import getpass
-   import os
-   import tempfile
+   import sys
+   import warnings
+   from pathlib import Path
 
-   token = getpass.getpass("BitOS Agent Token: ").strip()
+   warnings.simplefilter("error", getpass.GetPassWarning)
+   try:
+       token = getpass.getpass("BitOS Agent Token: ").strip()
+   except getpass.GetPassWarning:
+       raise SystemExit("请在支持隐藏输入的交互终端运行此命令")
    if not token:
        raise SystemExit("请输入 Token")
-   fd, path = tempfile.mkstemp(prefix="bitos-token-")
-   with os.fdopen(fd, "w") as stream:
-       stream.write(token)
-   print(path)
-   ') &&
-     paseo send "$agent_id" "请从本机文件 $bitos_token_file 接入望海 BitOS MCP。
-   MCP 地址为 https://wanghai.jianxiaoyitech.com/mcp。配置时只报告结果，
-   使用 whoami 核对是我的账号及 55aaseclab 团队（t32f819b3）。
-   如需重开会话，告诉我如何用 Paseo CLI 重开并验证。"
-   ```
+   Path(sys.argv[1]).write_text(token, encoding="utf-8")
+   ' "$bitos_token_file"
+     paseo send "$agent_id" "请用本机进程从文件 $bitos_token_file 读取凭据，
+   接入望海 BitOS MCP（https://wanghai.jianxiaoyitech.com/mcp）。
+   凭据原文留在本机进程和用户凭据配置内，工具输出仅报告配置结果。
+   请在本轮结束前完成本机凭据配置，再用 whoami 核对账号及 55aaseclab
+   团队（t32f819b3）。如需重开会话，请告诉我如何用 Paseo CLI 核对。"
+   )
+   ~~~
 
 #### 配置 GitHub
 
