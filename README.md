@@ -2,10 +2,17 @@
 
 55AA SecLab 的组织章程与协作规则。
 
-章程供组织成员和 Agent 在分工、交付和验收时使用。当前版本为 `4.4.0`。
+章程供组织成员和 Agent 在分工、交付和验收时使用。当前版本为 `4.5.0`。
 [工作原则](GENERAL_PRINCIPLES.md#调查验证) · [角色与授权](BYLAWS.md#角色与授权)
 
 ## 快速开始
+
+### 新成员入门
+
+已加入 55AA SecLab 的成员，在 macOS 或 Linux 安装协作工具，配置 GitHub、模型
+和望海 BitOS，再通过练习仓完成一次交付。[新成员入门步骤](PROTOCOL.md#新成员入门)
+
+### 创建新项目
 
 在 Agent 运行环境完成 `gh auth login`，用 `gh auth status --hostname github.com`
 确认已登录有建仓权限的账号。填好下面的参数后，把整句话复制给 Agent。
