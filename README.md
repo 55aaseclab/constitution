@@ -11,8 +11,8 @@
 
 ### 新成员入门
 
-本节供已加入 55AA SecLab GitHub 组织的成员使用。macOS 和 Linux 均可使用，
-Linux 以下以 Debian 13 桌面（amd64）为例。命令在 Paseo Agent 所在主机执行。
+本节供已加入 55AA SecLab GitHub 组织的成员使用。在 macOS 上通过 Paseo
+Desktop 操作。Agent 可运行在本机，也可运行在通过 SSH 连接的 Debian 13 主机。
 
 #### 安装基础工具
 
@@ -49,59 +49,61 @@ brew install git gh python node &&
 通过邀请链接注册 `55aallmgateway`，领取免费额度并联系管理员调整分组。
 [55aallmgateway 邀请链接][llm-signup]
 
-按官方文档安装并配置 Codex 或 Claude Code，在终端确认客户端能回复。
+在运行 Agent 的主机上按官方文档安装并配置 Codex 或 Claude Code，在终端确认
+客户端能回复。
 [55aallmgateway 官方文档][llm-docs]
 
-#### 安装 Paseo Desktop 和 CLI
+#### 安装 Paseo 并选择主机
 
-先安装 Desktop，供 `paseo .` 打开项目窗口。
+在 macOS 下载并安装 Paseo Desktop。[Paseo 官方下载][paseo-download]
 
-**Debian 桌面（amd64）**
-
-```sh
-paseo_version=0.21.1
-paseo_deb="Paseo-$paseo_version-amd64.deb"
-paseo_release="https://github.com/getpaseo/paseo/releases/download/v$paseo_version"
-curl -fLO "$paseo_release/$paseo_deb" &&
-  sudo apt install "./$paseo_deb" libasound2t64
-```
-
-[Paseo 官方发行版][paseo-release]
-
-**macOS**
-
-```sh
-brew install --cask --no-binaries paseo
-```
-
-两平台都用 npm 安装 Paseo CLI。CLI 需要 Node.js 22.16.0 或更新版本。
+在运行 Agent 的主机上用 npm 安装 Paseo CLI。CLI 需要 Node.js 22.16.0 或
+更新版本。
 
 ```sh
 npm install -g @getpaseo/cli && paseo --version
 ```
 
+使用 macOS 本机时，打开 Desktop 并选择本机。使用 Debian 时，先在 Debian
+终端启动并检查服务。
+
+```sh
+paseo start && paseo daemon status
+```
+
+在 Mac 终端确认 `ssh user@host` 可用密钥或 SSH Agent 登录，替换为实际账号
+和主机名。打开 Desktop 的 **Settings → Add host → Remote SSH**，输入
+`ssh://user@host` 并连接。默认通过 SSH 访问 Debian 上的
+`127.0.0.1:6767`。自定义 SSH 或服务端口时按官方说明填写。
+[Paseo SSH 连接][paseo-ssh]
+
 #### 安装 Skills
 
-打开 Paseo Desktop，在本机新建一个通用 Agent，选用已配置的客户端。将下面
-的提示词发给 Agent。
+在运行 Agent 的主机上，从任意已有目录执行下面的命令。使用 Claude Code 时，
+把 `--provider codex` 改为 `--provider claude`。
 
-> 请为当前客户端安装 getpaseo/paseo 的 `paseo` Skill 和
-> 55aaseclab/pm-skills 的完整 `pm-prd-writer`。确认两项 Skill 可加载，并检查
-> `pm-prd-writer` 的 `SKILL.md` 和 `references/prd-template.md` 都能读取。
-> 若需要重开会话才能加载技能，请告诉我，并在新会话中确认。
+```sh
+paseo run --provider codex '请为当前客户端安装 getpaseo/paseo 的 paseo Skill
+和 55aaseclab/pm-skills 的完整 pm-prd-writer。确认两项 Skill 可加载，
+并检查 pm-prd-writer 的 SKILL.md 和 references/prd-template.md 都能读取。
+若需重开会话才能加载，请告诉我如何核对。'
+```
 
 #### 打开练习仓
 
-通过公开 HTTPS 地址检出固定的 `v0.1.0` 和章程子模块。
+在运行 Agent 的主机上通过公开 HTTPS 地址检出固定的 `v0.1.0` 和章程
+子模块，记录项目的绝对路径。
 
 ```sh
 git clone --branch v0.1.0 --recurse-submodules \
   https://github.com/55aaseclab/hello55aaseclab.git &&
-  cd hello55aaseclab && paseo .
+  cd hello55aaseclab && pwd -P
 ```
 
-运行 `pwd -P`，核对 Desktop 窗口中当前项目的目录。记录操作系统、Desktop
-和 CLI 版本及项目路径。在该工作区新建 Agent，确认模型能回复。让 Agent 读取
+使用 macOS 本机时，在该目录运行 `paseo .`。使用 Debian 时，在 Mac 上的
+Paseo Desktop 选中已连接的 Debian 主机，再打开上述远端项目路径。
+确认 Desktop 显示的是所选主机上的练习仓，记录操作系统、Desktop 和 CLI
+版本及项目路径。在该工作区新建 Agent，确认模型能回复。让 Agent 读取
 `AGENTS.md`（使用 Claude Code 时也读 `CLAUDE.md`）和
 `third_party/constitution/` 中固定的四份章程，并确认两项 Skill 可用。
 
@@ -120,7 +122,8 @@ git clone --branch v0.1.0 --recurse-submodules \
 
 #### 配置 GitHub
 
-准备推送个人分支、提交 Issue 或开 PR 时，登录 GitHub 并配置 HTTPS Git 凭据。
+准备推送个人分支、提交 Issue 或开 PR 时，在运行 Agent 的主机上登录 GitHub，
+并配置 HTTPS Git 凭据。
 
 ```sh
 gh auth login --hostname github.com
@@ -173,7 +176,8 @@ gh repo view 55aaseclab/hello55aaseclab --json viewerPermission
 [homebrew]: https://brew.sh/zh-cn/
 [llm-signup]: https://llm.55aaseclab.com/sign-up?aff=cLhP
 [llm-docs]: https://docs.55aaseclab.com/zh/
-[paseo-release]: https://github.com/getpaseo/paseo/releases/latest
+[paseo-download]: https://paseo.sh/download
+[paseo-ssh]: https://paseo.sh/docs/connectivity#ssh
 [bitos-team]: https://wanghai.jianxiaoyitech.com/switch?team=t32f819b3
 
 ### 创建新项目
