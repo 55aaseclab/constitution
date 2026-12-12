@@ -2,7 +2,7 @@
 
 55AA SecLab 的组织章程与协作规则。
 
-章程供组织成员和 Agent 在分工、交付和验收时使用。当前版本为 `4.5.0`。
+章程供组织成员和 Agent 在分工、交付和验收时使用。当前版本为 `4.5.1`。
 [工作原则](GENERAL_PRINCIPLES.md#调查验证) · [角色与授权](BYLAWS.md#角色与授权)
 
 ## 快速开始
@@ -102,7 +102,8 @@ Claude Code，把下面的提示词发给它。
 #### 接入望海 BitOS
 
 1. 注册望海 BitOS，通过团队入口加入或切换到 `55aaseclab`，在「我的 Agent」
-   获取本人的 Agent Token。[55aaseclab 团队入口][bitos-team]
+   获取本人的 Agent Token。
+   [55aaseclab 团队入口][bitos-team] · [望海 BitOS MCP][bitos-mcp]
 2. 在同一个 Paseo 工作区新建终端标签页，运行下面的命令。按提示粘贴一次
    Token，终端会显示临时凭据文件的路径。
 
@@ -136,9 +137,12 @@ Claude Code，把下面的提示词发给它。
 3. 保持终端标签页打开。切回 Agent 会话，将下面的提示词中「凭据文件路径」
    换成终端显示的路径，再发送。
 
-   > 请用本机进程从「凭据文件路径」读取凭据，并接入望海 BitOS MCP
-   > （https://wanghai.jianxiaoyitech.com/mcp）。凭据值保存在本机，工具输出
-   > 只报告配置结果。保存配置后告诉我可以清理临时文件，再用 whoami 核对
+   > 请从练习仓 AGENTS.md 获取 BitOS MCP 地址，再用本机进程从
+   > 「凭据文件路径」读取凭据并完成配置。
+   >
+   > **凭据值留在本机，工具输出只报告配置结果。**
+   >
+   > 保存配置后告诉我可以清理临时文件，再用 whoami 核对
    > 我的账号和 55aaseclab 团队（t32f819b3）。如需重开会话，请在这个
    > Paseo 工作区的新会话中完成身份核对。
 
@@ -201,6 +205,7 @@ gh repo view 55aaseclab/hello55aaseclab --json viewerPermission
 [llm-docs]: https://docs.55aaseclab.com/zh/
 [paseo-download]: https://paseo.sh/download
 [bitos-team]: https://wanghai.jianxiaoyitech.com/switch?team=t32f819b3
+[bitos-mcp]: https://wanghai.jianxiaoyitech.com/mcp
 
 ### 创建新项目
 
