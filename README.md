@@ -62,6 +62,9 @@ npm install -g @getpaseo/cli &&
   paseo daemon status
 ```
 
+也可以在同一台电脑下载并打开 Paseo Desktop，选择本机以接入上面启动的 daemon。
+[Paseo Desktop 下载][paseo-download]
+
 #### 安装 Skills
 
 在运行 Agent 的主机上，从任意已有目录执行下面的命令。使用 Claude Code 时，
@@ -194,6 +197,7 @@ PROMPT
 [homebrew]: https://brew.sh/zh-cn/
 [llm-signup]: https://llm.55aaseclab.com/sign-up?aff=cLhP
 [llm-docs]: https://docs.55aaseclab.com/zh/
+[paseo-download]: https://paseo.sh/download
 [bitos-team]: https://wanghai.jianxiaoyitech.com/switch?team=t32f819b3
 
 ### 创建新项目
