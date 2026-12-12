@@ -108,16 +108,14 @@ python3 -m unittest discover -s tests
 
 1. 注册望海 BitOS，通过团队入口加入或切换到 `55aaseclab`，在「我的 Agent」
    获取本人的 Agent Token。[55aaseclab 团队入口][bitos-team]
-2. 在刚创建的 Paseo Agent 私聊中发送下方提示词，替换最后一行的占位符。
-   真实 Token 只交给自己的 Agent，避免写入仓库、Issue 或任务进展。
+2. 把下方提示词复制到刚创建的 Paseo Agent 私聊。等 Agent 准备好项目终端的
+   隐藏输入后，在终端粘贴一次个人 Token 并按回车。
 
-   > 用下方的个人 Agent Token，为当前使用的 Codex 或 Claude Code 配置望海
-   > MCP，地址是 https://wanghai.jianxiaoyitech.com/mcp。将凭据保存在本机
-   > 用户配置或个人凭据管理器，在回复和日志中隐藏令牌值。连接后请调用
-   > `whoami`，确认是我的账号及 `55aaseclab` 团队（`t32f819b3`）。如果客户端
-   > 需要重新启动才能加载配置，请告诉我在当前工作区重开哪个会话。
-   >
-   > 个人 Agent Token = [在私聊里替换为你的 Token]
+   > 请在 Paseo 项目终端准备不会回显的输入，等我粘贴个人 BitOS Agent Token。
+   > 用本机凭据配置为当前客户端连接 https://wanghai.jianxiaoyitech.com/mcp，
+   > 凭据值留在本机，回复和日志只报告配置结果。配置生效后调用 `whoami`，
+   > 核对是我的账号及 `55aaseclab` 团队（`t32f819b3`）。若需重开会话，请
+   > 告诉我何时重开，并在配置生效的项目会话里核对身份。
 
 #### 配置 GitHub
 
@@ -202,23 +200,26 @@ gh repo view 55aaseclab/hello55aaseclab --json viewerPermission
    [在 Paseo 中协作](PROTOCOL.md#在-paseo-中协作)
 3. 在工作区用 `pm-prd-writer` 更新初始 PRD 并确认验收条件，修改程序，测试
    带名字和默认问候两种行为。提交改动后，在任务 worktree 的终端推送分支并提
-   PR。在 PR 中记录测试结果并链接 Issue 与 BitOS 原卡。
+   PR。把 `round=01` 中的 `01` 换成原卡登记的本轮编号。在 PR 中记录测试结果并链接
+   Issue 与 BitOS 原卡。
 
    ```sh
    (
      set -e
+     round=01
      test "$(git config --get remote.origin.url)" = \
        "https://github.com/55aaseclab/hello55aaseclab.git"
      learner=$(gh api user --jq .login)
      test -n "$learner"
+     target="onboarding/$learner/$round"
      work_branch=$(git branch --show-current)
-     case "$work_branch" in
-       onboarding/"$learner"/?*-greeting) ;;
-       *) printf '%s\n' '请切换到本次练习的任务 worktree。' >&2; exit 1 ;;
-     esac
+     if [ "$work_branch" != "${target}-greeting" ]; then
+       printf '%s\n' '请切换到原卡登记的本轮任务 worktree。' >&2
+       exit 1
+     fi
      git push -u origin "$work_branch"
      gh pr create --repo 55aaseclab/hello55aaseclab \
-       --base "${work_branch%-greeting}" --head "$work_branch"
+       --base "$target" --head "$work_branch"
    )
    ```
 4. 按[评审交接](PROTOCOL.md#github-pr-评审交接)记回 PR 改动链接及待审提交 SHA，取得
