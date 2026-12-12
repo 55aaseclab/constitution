@@ -19,22 +19,38 @@ Linux 以下以 Debian 13 桌面（amd64）为例。命令在 Paseo Agent 所在
 **Debian**
 
 ```sh
-sudo apt update && sudo apt install git gh python3 curl
+sudo apt update &&
+  sudo apt install git gh python3 curl ca-certificates &&
+  nvm_installer=$(mktemp) &&
+  curl -fsSLo "$nvm_installer" \
+    https://raw.githubusercontent.com/nvm-sh/nvm/v0.41.0/install.sh &&
+  bash "$nvm_installer" &&
+  rm -f "$nvm_installer" &&
+  export NVM_DIR="${NVM_DIR:-${XDG_CONFIG_HOME:+$XDG_CONFIG_HOME/nvm}}" &&
+  export NVM_DIR="${NVM_DIR:-$HOME/.nvm}" &&
+  . "$NVM_DIR/nvm.sh" &&
+  nvm install 24 &&
+  node --version &&
+  npm --version
 ```
 
 **macOS（使用 Homebrew）**
 
 ```sh
-brew install git gh python
+brew install git gh python node &&
+  node --version &&
+  npm --version
 ```
 
 [Homebrew 安装][homebrew]
 
 #### 配置模型
 
-在 [55AA LLM][llm-signup] 注册并领取免费额度，联系管理员调整分组。按网关文档
-安装和配置 Codex 或 Claude Code，在终端确认客户端能回复后再继续。
-[55AA LLM 网关文档][llm-docs]
+通过邀请链接注册 `55aallmgateway`，领取免费额度并联系管理员调整分组。
+[55aallmgateway 邀请链接][llm-signup]
+
+按官方文档安装并配置 Codex 或 Claude Code，在终端确认客户端能回复。
+[55aallmgateway 官方文档][llm-docs]
 
 #### 安装 Paseo Desktop 和 CLI
 
@@ -58,24 +74,21 @@ curl -fLO "$paseo_release/$paseo_deb" &&
 brew install --cask --no-binaries paseo
 ```
 
-两平台都用 npm 安装 CLI。需要 Node.js 22.16.0 或更新版本和 npm。macOS
-可运行 `brew install node`。Debian 可按 Node.js 下载页的 nvm 方式安装，
-加载 nvm 后运行 `nvm install 24`。[Node.js 下载][node-download]
+两平台都用 npm 安装 Paseo CLI。CLI 需要 Node.js 22.16.0 或更新版本。
 
 ```sh
-node --version && npm --version
-npm install -g @getpaseo/cli
+npm install -g @getpaseo/cli && paseo --version
 ```
 
-若旧版 Homebrew 链接占用了 npm 的命令路径，或 npm 全局目录不可写，先用
-nvm 切换到用户安装的 Node.js，再运行 npm 安装。安装后确认终端使用 npm
-全局目录下的 CLI。
+#### 安装 Skills
 
-```sh
-export PATH="$(npm prefix -g)/bin:$PATH"
-command -v paseo
-test "$(command -v paseo)" = "$(npm prefix -g)/bin/paseo" && paseo --version
-```
+打开 Paseo Desktop，在本机新建一个通用 Agent，选用已配置的客户端。将下面
+的提示词发给 Agent。
+
+> 请为当前客户端安装 getpaseo/paseo 的 `paseo` Skill 和
+> 55aaseclab/pm-skills 的完整 `pm-prd-writer`。确认两项 Skill 可加载，并检查
+> `pm-prd-writer` 的 `SKILL.md` 和 `references/prd-template.md` 都能读取。
+> 若需要重开会话才能加载技能，请告诉我，并在新会话中确认。
 
 #### 打开练习仓
 
@@ -88,15 +101,9 @@ git clone --branch v0.1.0 --recurse-submodules \
 ```
 
 运行 `pwd -P`，核对 Desktop 窗口中当前项目的目录。记录操作系统、Desktop
-和 CLI 版本及项目路径。在该工作区新建一个使用已配置模型的 Agent，确认能
-回复。把下面的提示词交给该 Agent 安装技能。
-
-> 请读取项目的 `AGENTS.md`（使用 Claude Code 时也读 `CLAUDE.md`）和
-> `third_party/constitution/` 中固定的四份章程。在本机为当前客户端安装
-> getpaseo/paseo 的 `paseo` Skill 和 55aaseclab/pm-skills 的完整
-> `pm-prd-writer`。请确认 Skill 可加载，并检查 `pm-prd-writer` 下的
-> `SKILL.md` 和 `references/prd-template.md` 都能读取。如果需要重开会话
-> 才能加载技能，请告诉我，并在新会话中确认。
+和 CLI 版本及项目路径。在该工作区新建 Agent，确认模型能回复。让 Agent 读取
+`AGENTS.md`（使用 Claude Code 时也读 `CLAUDE.md`）和
+`third_party/constitution/` 中固定的四份章程，并确认两项 Skill 可用。
 
 #### 接入望海 BitOS
 
@@ -166,7 +173,6 @@ gh repo view 55aaseclab/hello55aaseclab --json viewerPermission
 [homebrew]: https://brew.sh/zh-cn/
 [llm-signup]: https://llm.55aaseclab.com/sign-up?aff=cLhP
 [llm-docs]: https://docs.55aaseclab.com/zh/
-[node-download]: https://nodejs.org/zh-cn/download
 [paseo-release]: https://github.com/getpaseo/paseo/releases/latest
 [bitos-team]: https://wanghai.jianxiaoyitech.com/switch?team=t32f819b3
 
