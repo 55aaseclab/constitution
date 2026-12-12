@@ -114,9 +114,8 @@ cd hello55aaseclab
 paseo .
 ```
 
-确认 Desktop 窗口显示该练习仓的路径。macOS 上已实测 Paseo 0.17.3 执行
-`paseo .` 打开项目。Debian 桌面待实测，验收时记录系统、Desktop 和 CLI
-版本及打开的路径。
+在终端运行 `pwd -P`，核对 Desktop 窗口中当前项目的目录为该练习仓。
+验收时记录操作系统、Desktop 和 CLI 版本及窗口显示的项目路径。
 
 在练习仓的 Desktop 工作区创建一个使用已配置客户端的 Agent。让它读取
 `AGENTS.md`（Claude Code 也读 `CLAUDE.md`）和
@@ -139,16 +138,36 @@ python3 -m unittest discover -s tests
 省略参数时保留默认问候。先与练习验收人确认验收标准和评审分工。
 
 1. 每名学员从固定标签 `v0.1.0` 建立独立的远端 PR 目标分支。将下列
-   `your-github-login` 替换为自己的 GitHub 登录名，并填写本轮编号。
+   `your-github-login` 替换为自己的 GitHub 登录名，并为新练习填写未使用的
+   轮次编号。目标分支已经合并练习变更时，另选轮次。
 
    ```sh
    learner=your-github-login
    round=01
    target="onboarding/$learner/$round"
-   git rev-parse 'v0.1.0^{commit}'
-   git push origin "v0.1.0^{commit}:refs/heads/$target"
-   git fetch origin
+   (
+     set -e
+     target_ref="refs/heads/$target"
+     baseline_sha=$(git rev-parse --verify 'v0.1.0^{commit}')
+     existing=$(git ls-remote --heads origin "$target_ref")
+     if [ -n "$existing" ]; then
+       printf '%s\n' '目标分支已存在，请另选轮次。' >&2
+       exit 1
+     fi
+     if ! pushed=$(git push --porcelain --force-with-lease="${target_ref}:" \
+       origin "${baseline_sha}:$target_ref"); then
+       printf '%s\n' "$pushed" >&2
+       exit 1
+     fi
+     printf '%s\n' "$pushed" | grep '^\*' >/dev/null || {
+       printf '%s\n' '本次未创建新目标分支，请另选轮次。' >&2
+       exit 1
+     }
+     printf '%s\n' "$baseline_sha"
+   )
    ```
+
+   命令成功后再登记 Issue 和原卡。记录命令输出的基线提交 SHA。
 
 2. 在练习仓建立 GitHub Issue，以 `HELLO#<Issue编号>` 为交付编号，在 BitOS
    的 `hello55aaseclab` 项目登记或沿用原卡。可在 BitOS 网页登记。
@@ -156,12 +175,22 @@ python3 -m unittest discover -s tests
    由成员本人在 BitOS 内批准。记录目标分支、标签对应的完整提交 SHA、任务
    分支、执行人、评审人和验收人，关联 Issue 与卡。用 GUI Agent 调用
    `tasks_get` 读回原卡，开始任务后再次读回，确认状态为「进行中」。
-   完成[开工检查](#3-执行并验证)后，从 `origin/$target` 创建 Paseo
-   worktree。下例沿用上一步的 Shell 变量。
+   完成[开工检查](#3-执行并验证)后，重新获取个人目标分支，确认远端提交与
+   固定标签相同再创建 Paseo worktree。下例沿用上一步的 Shell 变量。
 
    ```sh
-   paseo workspace create --path . --isolation worktree --mode branch-off \
-     --new-branch "${target}-greeting" --base "origin/$target"
+   (
+     set -e
+     baseline_sha=$(git rev-parse --verify 'v0.1.0^{commit}')
+     git fetch origin "refs/heads/${target}:refs/remotes/origin/$target"
+     target_sha=$(git rev-parse --verify "refs/remotes/origin/$target^{commit}")
+     if [ "$target_sha" != "$baseline_sha" ]; then
+       printf '%s\n' '目标分支已偏离 v0.1.0，请另选轮次。' >&2
+       exit 1
+     fi
+     paseo workspace create --path . --isolation worktree --mode branch-off \
+       --new-branch "${target}-greeting" --base "origin/$target"
+   )
    ```
    [在 Paseo 中协作](#在-paseo-中协作)
 3. 在工作区用 `pm-prd-writer` 更新初始 PRD 并确认验收条件，修改程序，测试
