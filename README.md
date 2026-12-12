@@ -62,8 +62,13 @@ npm install -g @getpaseo/cli &&
   paseo daemon status
 ```
 
-也可以在同一台电脑下载并打开 Paseo Desktop，选择本机以接入上面启动的 daemon。
+在同一台电脑下载并打开 Paseo Desktop，选择本机，接入刚启动的 daemon。
 [Paseo Desktop 下载][paseo-download]
+
+远程办公时，先在手机上安装 Paseo App，再在电脑上运行 `paseo daemon pair`。
+按提示确认后，用手机 App 扫描终端里的二维码完成配对。电脑和 daemon 保持运行，
+即可在手机上查看 Agent 的进度、继续交办任务。
+[Paseo App 下载][paseo-download]
 
 #### 安装 Skills
 
