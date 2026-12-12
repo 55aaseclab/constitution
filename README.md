@@ -107,7 +107,7 @@ paseo attach "$agent_id"
    ~~~sh
    (
      set -e
-     bitos_token_file=$(mktemp "\${TMPDIR:-/tmp}/bitos-token.XXXXXXXX")
+     bitos_token_file=$(mktemp "${TMPDIR:-/tmp}/bitos-token.XXXXXXXX")
      trap 'rm -- "$bitos_token_file"' EXIT
      trap 'exit 1' HUP INT TERM
      python3 -c '
@@ -124,12 +124,12 @@ paseo attach "$agent_id"
    if not token:
        raise SystemExit("请输入 Token")
    Path(sys.argv[1]).write_text(token, encoding="utf-8")
-   ' "$bitos_token_file"
+   ' "$bitos_token_file" || exit "$?"
      paseo send "$agent_id" "请用本机进程从文件 $bitos_token_file 读取凭据，
    接入望海 BitOS MCP（https://wanghai.jianxiaoyitech.com/mcp）。
    凭据原文留在本机进程和用户凭据配置内，工具输出仅报告配置结果。
    请在本轮结束前完成本机凭据配置，再用 whoami 核对账号及 55aaseclab
-   团队（t32f819b3）。如需重开会话，请告诉我如何用 Paseo CLI 核对。"
+   团队（t32f819b3）。如需重开会话，请告诉我如何用 Paseo CLI 核对。" || exit "$?"
    )
    ~~~
 
