@@ -38,6 +38,8 @@ brew install git gh python
 
 #### 安装 Paseo Desktop 和 CLI
 
+先安装 Desktop，供 `paseo .` 打开项目窗口。
+
 **Debian 桌面（amd64）**
 
 ```sh
@@ -45,9 +47,7 @@ paseo_version=0.21.1
 paseo_deb="Paseo-$paseo_version-amd64.deb"
 paseo_release="https://github.com/getpaseo/paseo/releases/download/v$paseo_version"
 curl -fLO "$paseo_release/$paseo_deb" &&
-  sudo apt install "./$paseo_deb" libasound2t64 &&
-  export PATH="/opt/Paseo/resources/bin:$PATH" &&
-  paseo --version
+  sudo apt install "./$paseo_deb" libasound2t64
 ```
 
 [Paseo 官方发行版][paseo-release]
@@ -55,32 +55,26 @@ curl -fLO "$paseo_release/$paseo_deb" &&
 **macOS**
 
 ```sh
-brew install --cask paseo && paseo --version
+brew install --cask --no-binaries paseo
 ```
 
-Homebrew 会链接 Desktop 内置 CLI。macOS 的内置 CLI 位于
-`/Applications/Paseo.app/Contents/Resources/bin/paseo`。Debian 的新终端
-找不到 `paseo` 时，重新执行上面的 `export PATH=...`。
-
-#### 安装协作技能
-
-以下命令安装 `paseo` 和完整的 `pm-prd-writer`。使用 Claude Code 时，把第一行
-改为 `skill_dir="$HOME/.claude/skills"`。
+两平台都用 npm 安装 CLI。需要 Node.js 22.16.0 或更新版本和 npm。macOS
+可运行 `brew install node`。Debian 可按 Node.js 下载页的 nvm 方式安装，
+加载 nvm 后运行 `nvm install 24`。[Node.js 下载][node-download]
 
 ```sh
-skill_dir="$HOME/.agents/skills"
-(
-  set -e
-  skill_sources=$(mktemp -d)
-  trap 'rm -rf "$skill_sources"' EXIT
-  git clone --depth 1 https://github.com/getpaseo/paseo.git "$skill_sources/paseo"
-  git clone --depth 1 https://github.com/55aaseclab/pm-skills.git "$skill_sources/pm-skills"
-  mkdir -p "$skill_dir"
-  cp -R "$skill_sources/paseo/skills/paseo" "$skill_dir/"
-  cp -R "$skill_sources/pm-skills/pm-prd-writer" "$skill_dir/"
-  test -f "$skill_dir/pm-prd-writer/SKILL.md"
-  test -f "$skill_dir/pm-prd-writer/references/prd-template.md"
-)
+node --version && npm --version
+npm install -g @getpaseo/cli
+```
+
+若旧版 Homebrew 链接占用了 npm 的命令路径，或 npm 全局目录不可写，先用
+nvm 切换到用户安装的 Node.js，再运行 npm 安装。安装后确认终端使用 npm
+全局目录下的 CLI。
+
+```sh
+export PATH="$(npm prefix -g)/bin:$PATH"
+command -v paseo
+test "$(command -v paseo)" = "$(npm prefix -g)/bin/paseo" && paseo --version
 ```
 
 #### 打开练习仓
@@ -95,14 +89,14 @@ git clone --branch v0.1.0 --recurse-submodules \
 
 运行 `pwd -P`，核对 Desktop 窗口中当前项目的目录。记录操作系统、Desktop
 和 CLI 版本及项目路径。在该工作区新建一个使用已配置模型的 Agent，确认能
-回复。让它读取 `AGENTS.md`（Claude Code 也读 `CLAUDE.md`）及
-`third_party/constitution/` 中的四份章程，确认 `pm-prd-writer` 及其 PRD
-模板都能读取，然后运行基线命令。
+回复。把下面的提示词交给该 Agent 安装技能。
 
-```sh
-python3 hello.py
-python3 -m unittest discover -s tests
-```
+> 请读取项目的 `AGENTS.md`（使用 Claude Code 时也读 `CLAUDE.md`）和
+> `third_party/constitution/` 中固定的四份章程。在本机为当前客户端安装
+> getpaseo/paseo 的 `paseo` Skill 和 55aaseclab/pm-skills 的完整
+> `pm-prd-writer`。请确认 Skill 可加载，并检查 `pm-prd-writer` 下的
+> `SKILL.md` 和 `references/prd-template.md` 都能读取。如果需要重开会话
+> 才能加载技能，请告诉我，并在新会话中确认。
 
 #### 接入望海 BitOS
 
@@ -135,102 +129,44 @@ gh repo view 55aaseclab/hello55aaseclab --json viewerPermission
 
 #### 完成个人练习
 
-练习目标是为 `hello.py` 添加可选的名字参数。提供名字时在问候中包含该名字，
-省略参数时保留默认问候。先与练习验收人确认验收标准和评审分工。
+把下面的任务交给 Agent。练习的目标是看一次协作协议如何执行。
 
-1. 每名学员从固定标签 `v0.1.0` 建立独立的远端 PR 目标分支。为新练习
-   设置未使用的轮次编号。命令使用当前登录的 GitHub 账号。
+> 带我按章程完成一次简版鹈鹕练习。在练习仓新增单文件 `pelican.svg`，画一只
+> 骑自行车的鹈鹕，并在浏览器中打开验证。
+>
+> 先在练习仓登记或沿用 GitHub Issue 和 BitOS 项目 `hello55aaseclab` 的
+> 原卡，互相链接。请和我确认执行人、评审人及验收人，记录本轮目标分支、任务
+> 分支和 `v0.1.0` 的完整提交 SHA。把原卡设为「进行中」并读回，按协议完成
+> 开工检查。写入一次开工进展并读回。若 BitOS 返回权限预览，请告诉我在网页确认。
+>
+> 用当前 GitHub 账号和未使用的轮次建立个人目标分支
+> `onboarding/<账号>/<轮次>`。只在远端分支不存在时从 `v0.1.0` 创建，使用
+> 预期远端引用不存在的 Git lease 防止并发抢占。若未成功新建，另选轮次并更新
+> 原卡。创建 Paseo worktree 前
+> 重新确认目标分支仍指向标签。用 `pm-prd-writer` 在任务分支更新 `PRD.md`，
+> 把问候参数的旧示例替换为本轮验收项，再实现和验证 SVG。
+>
+> 推送前确认当前分支与原卡登记的本轮任务分支一致。向本轮个人目标分支开
+> PR，把评审人、GitHub 改动页（`/files`）、完整待审 SHA 和验证结果写入原卡
+> 并读回。等评审人在 GitHub 留下针对当前提交的通过结论，读回评审链接与 SHA
+> 并写入原卡，由获授权的执行人合并。
+> 核对远端合并结果，按协议完成验收、结案和工作区清理，保留个人目标分支。
 
-   ```sh
-   round=01
-   (
-     set -e
-     learner=$(gh api user --jq .login)
-     test -n "$learner"
-     target="onboarding/$learner/$round"
-     target_ref="refs/heads/$target"
-     baseline_sha=$(git rev-parse --verify 'v0.1.0^{commit}')
-     existing=$(git ls-remote --heads origin "$target_ref")
-     if [ -n "$existing" ]; then
-       printf '%s\n' '目标分支已存在，请另选轮次。' >&2
-       exit 1
-     fi
-     if ! pushed=$(git push --porcelain --force-with-lease="${target_ref}:" \
-       origin "${baseline_sha}:$target_ref"); then
-       printf '%s\n' "$pushed" >&2
-       exit 1
-     fi
-     printf '%s\n' "$pushed" | grep '^\*' >/dev/null || {
-       printf '%s\n' '本次未创建新目标分支，请另选轮次。' >&2
-       exit 1
-     }
-     printf '%s\n' "$baseline_sha"
-   )
-   ```
+观察练习过程中的三个节点。
 
-   命令成功后再登记 Issue 和原卡。记录命令输出的基线提交 SHA。
+- **Paseo** 在独立 worktree 中实现并打开 SVG，验收后归档。
+- **GitHub** Issue 关联 PR，Review 对应待审提交，合并落在个人目标分支。
+- **BitOS** 原卡从进行中到验收结案，进展可读回 PR、待审提交及评审结果。
 
-2. 在练习仓运行 `gh issue create` 建立 Issue，以 `HELLO#<Issue编号>` 为
-   交付编号，在 BitOS 的 `hello55aaseclab` 项目登记或沿用原卡。可在 BitOS
-   网页登记。若 `create_task` 返回权限预览，由成员本人在 BitOS 内批准。
-   记录目标分支、标签的完整提交 SHA、任务分支、执行人、评审人和验收人，
-   关联 Issue 与卡。让接入 BitOS 的 Paseo Agent 用 `tasks_get` 读回原卡，
-   开始任务后再次读回，确认状态为「进行中」。用 `add_task_progress` 写入
-   模型回复、技能和基线测试结果，再用 `tasks_get` 读回以验证写入。
-   完成[开工检查](PROTOCOL.md#3-执行并验证)后，重新获取个人目标分支，
-   确认远端提交与固定标签相同再创建 worktree。沿用上一步设置的轮次。
-
-   ```sh
-   (
-     set -e
-     learner=$(gh api user --jq .login)
-     test -n "$learner"
-     target="onboarding/$learner/${round:?请先设置轮次}"
-     baseline_sha=$(git rev-parse --verify 'v0.1.0^{commit}')
-     git fetch origin "refs/heads/${target}:refs/remotes/origin/$target"
-     target_sha=$(git rev-parse --verify "refs/remotes/origin/$target^{commit}")
-     if [ "$target_sha" != "$baseline_sha" ]; then
-       printf '%s\n' '目标分支已偏离 v0.1.0，请另选轮次。' >&2
-       exit 1
-     fi
-     paseo workspace create --path . --isolation worktree --mode branch-off \
-       --new-branch "${target}-greeting" --base "origin/$target"
-   )
-   ```
-   [在 Paseo 中协作](PROTOCOL.md#在-paseo-中协作)
-3. 在工作区用 `pm-prd-writer` 更新初始 PRD 并确认验收条件，修改程序，测试
-   带名字和默认问候两种行为。提交改动后，在任务 worktree 的终端推送分支并提
-   PR。把 `round=01` 中的 `01` 换成原卡登记的本轮编号。在 PR 中记录测试结果并链接
-   Issue 与 BitOS 原卡。
-
-   ```sh
-   (
-     set -e
-     round=01
-     test "$(git config --get remote.origin.url)" = \
-       "https://github.com/55aaseclab/hello55aaseclab.git"
-     learner=$(gh api user --jq .login)
-     test -n "$learner"
-     target="onboarding/$learner/$round"
-     work_branch=$(git branch --show-current)
-     if [ "$work_branch" != "${target}-greeting" ]; then
-       printf '%s\n' '请切换到原卡登记的本轮任务 worktree。' >&2
-       exit 1
-     fi
-     git push -u origin "$work_branch"
-     gh pr create --repo 55aaseclab/hello55aaseclab \
-       --base "$target" --head "$work_branch"
-   )
-   ```
-4. 按[评审交接](PROTOCOL.md#github-pr-评审交接)记回 PR 改动链接及待审提交 SHA，取得
-   GitHub Review，由获授权的执行人合并到个人目标分支。读回远端交付结果，
-   完成 Issue 和 BitOS 原卡的验收结案，核对交付后归档任务工作区并清理已合并
-   的任务分支。保留个人目标分支供验收。
-   [验收并结案](PROTOCOL.md#5-验收并结案)
+[开工检查](PROTOCOL.md#3-执行并验证) ·
+[在 Paseo 中协作](PROTOCOL.md#在-paseo-中协作) ·
+[评审交接](PROTOCOL.md#github-pr-评审交接) ·
+[验收并结案](PROTOCOL.md#5-验收并结案)
 
 [homebrew]: https://brew.sh/zh-cn/
 [llm-signup]: https://llm.55aaseclab.com/sign-up?aff=cLhP
 [llm-docs]: https://docs.55aaseclab.com/zh/
+[node-download]: https://nodejs.org/zh-cn/download
 [paseo-release]: https://github.com/getpaseo/paseo/releases/latest
 [bitos-team]: https://wanghai.jianxiaoyitech.com/switch?team=t32f819b3
 
