@@ -2,8 +2,9 @@
 
 55AA SecLab 的组织章程与协作规则。
 
-章程供组织成员和 Agent 在分工、交付和验收时使用。当前版本为 `4.8.0`。
-[工作原则](GENERAL_PRINCIPLES.md#调查验证) · [角色与授权](BYLAWS.md#角色与授权)
+章程供组织成员和 Agent 在分工、交付和验收时使用。当前版本为 `4.9.0`。
+[工作原则](GENERAL_PRINCIPLES.md#调查验证) · [角色与授权](BYLAWS.md#角色与授权) ·
+[委托流程](BYLAWS.md#委托)
 
 ## 快速开始
 
