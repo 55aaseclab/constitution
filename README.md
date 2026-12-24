@@ -2,7 +2,7 @@
 
 55AA SecLab 的组织章程与协作规则。
 
-章程供组织成员和 Agent 在分工、交付和验收时使用。当前版本为 `4.9.0`。
+章程供组织成员和 Agent 在分工、验证和交付时使用。当前版本为 `5.0.0`。
 [工作原则](GENERAL_PRINCIPLES.md#调查验证) · [角色与授权](BYLAWS.md#角色与授权) ·
 [委托流程](BYLAWS.md#委托)
 
@@ -173,7 +173,7 @@ gh repo view 55aaseclab/hello55aaseclab --json viewerPermission
 > 骑自行车的鹈鹕。用 Python 解析 SVG，并运行练习仓的基线测试。
 >
 > 先在练习仓登记或沿用 GitHub Issue 和 BitOS 项目 `hello55aaseclab` 的
-> 原卡，互相链接。请和我确认执行人、评审人及验收人，记录本轮目标分支、任务
+> 原卡，互相链接。请和我确认执行人和评审人，记录本轮目标分支、任务
 > 分支和 `v0.1.0` 的完整提交 SHA。把原卡设为「进行中」并读回，按协议完成
 > 开工检查。写入一次开工进展并读回。若 BitOS 返回权限预览，请告诉我在 BitOS 确认。
 >
@@ -182,24 +182,24 @@ gh repo view 55aaseclab/hello55aaseclab --json viewerPermission
 > 预期远端引用不存在的 Git lease 防止并发抢占。若未成功新建，另选轮次并更新
 > 原卡。创建 Paseo worktree 前
 > 重新确认目标分支仍指向标签。用 `pm-prd-writer` 在任务分支更新 `PRD.md`，
-> 把问候参数的旧示例替换为本轮验收项，再实现和验证 SVG。
+> 把问候参数的旧示例替换为本轮验证项，再实现和验证 SVG。
 >
 > 推送前确认当前分支与原卡登记的本轮任务分支一致。向本轮个人目标分支开
 > PR，把评审人、GitHub 改动页（`/files`）、完整待审 SHA 和验证结果写入原卡
 > 并读回。等评审人在 GitHub 留下针对当前提交的通过结论，读回评审链接与 SHA
 > 并写入原卡，由获授权的执行人合并。
-> 核对远端合并结果，按协议完成验收、结案和工作区清理，保留个人目标分支。
+> 核对远端合并结果，按协议记录验证结果，清理工作区后结案，保留个人目标分支。
 
 在 Paseo Desktop 跟进 Agent 的进度，并核对三个交付节点。
 
-- **Paseo** 在独立 worktree 中实现并验证 SVG，验收后归档。
+- **Paseo** 在独立 worktree 中实现并验证 SVG，交付核对后归档。
 - **GitHub** Issue 关联 PR，Review 对应待审提交，合并落在个人目标分支。
-- **BitOS** 原卡从进行中到验收结案，进展可读回 PR、待审提交及评审结果。
+- **BitOS** 原卡在交付和资源收尾后结案，进展可读回 PR、待审提交及评审结果。
 
 [开工检查](PROTOCOL.md#3-执行并验证) ·
 [在 Paseo 中协作](PROTOCOL.md#在-paseo-中协作) ·
 [评审交接](PROTOCOL.md#github-pr-评审交接) ·
-[验收并结案](PROTOCOL.md#5-验收并结案)
+[收尾并结案](PROTOCOL.md#5-收尾并结案)
 
 [homebrew]: https://brew.sh/zh-cn/
 [llm-signup]: https://llm.55aaseclab.com/sign-up?aff=cLhP
