@@ -43,6 +43,7 @@
 - [WF012-报销委托](workflows/WF012.md)由支持-出纳接单并办理。
 - [WF013-劳务发放审批](workflows/WF013.md)由支持-出纳接单并办理。
 - [WF014-合同制作和审批](workflows/WF014.md)由支持-法务接单并办理。
+- [WF015-月度做账审批](workflows/WF015.md)由模板直接指定负责人审批并办理。
 
 ## 55AA安全实验室
 
@@ -140,6 +141,7 @@ Reddit 和 YouTube 的平台稿，并复盘内容表现。文档列出的上传�
   [WF010-开票委托](workflows/WF010.md)
   [WF012-报销委托](workflows/WF012.md)
   [WF013-劳务发放审批](workflows/WF013.md)
+  [WF015-月度做账审批](workflows/WF015.md)
 - **支持-法务**负责合同制作和审批，提供与交易关联的合同凭证。
   律师服务由外包律师提供。
   [WF014-合同制作和审批](workflows/WF014.md)
