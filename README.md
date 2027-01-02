@@ -2,7 +2,7 @@
 
 55AA SecLab 的组织章程与协作规则。
 
-章程供组织成员和 Agent 在分工、验证和交付时使用。当前版本为 `5.5.0`。
+章程供组织成员和 Agent 在分工、验证和交付时使用。当前版本为 `5.5.1`。
 [工作原则](GENERAL_PRINCIPLES.md#调查验证) · [角色与授权](BYLAWS.md#角色与授权) ·
 [委托流程](BYLAWS.md#委托)
 
@@ -12,8 +12,7 @@
 
 ### 新成员入门
 
-本节供已加入 55AA SecLab GitHub 组织的成员使用。macOS 和 Debian 13 都在
-运行 Agent 的主机终端执行以下命令。
+本节供已加入 55AA SecLab GitHub 组织的成员使用。
 
 #### 安装基础工具
 
@@ -47,12 +46,12 @@ brew install git gh python node &&
 
 #### 配置模型
 
-通过邀请链接注册 `55aallmgateway`，领取免费额度并联系管理员调整分组。
-[55aallmgateway 邀请链接][llm-signup]
+通过邀请链接注册 LLM 网关，领取免费额度并联系管理员调整分组。
+[LLM 网关邀请链接][llm-signup]
 
-在运行 Agent 的主机上按官方文档安装并配置 Codex 或 Claude Code，在终端确认
-客户端能回复。
-[55aallmgateway 官方文档][llm-docs]
+在运行 Agent 的主机上按官方文档安装并配置 Codex 或 Claude Code，
+在终端确认客户端能回复。
+[LLM 网关官方文档][llm-docs]
 
 #### 安装并启动 Paseo CLI
 
